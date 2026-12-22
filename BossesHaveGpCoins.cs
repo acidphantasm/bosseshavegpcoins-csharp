@@ -25,6 +25,9 @@ public class BossesHaveGpCoins(
 
         foreach (var (key, botType) in bots)
         {
+            if (botType is null)
+                continue;
+
             var botName = key.ToLowerInvariant();
             var isBoss = botName.Contains("boss") || config.IncludeFollowers && botName.Contains("follower");
             
